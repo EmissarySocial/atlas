@@ -11,7 +11,6 @@
 	schema: {
 		type:object
 		properties: {
-			icon: {type:"string"}
 			label: {type:"string"}
 			summary: {type:"string"}
 			data: {
@@ -19,6 +18,7 @@
 				properties: {
 					searchText: {type:"string"}
 					content: {type:"string"}
+					tags: {type:"string"}
 				}
 			}
 		}    
@@ -32,21 +32,6 @@
 	roles: {}
 
 	bundles: {}
-
-	schema: {
-		type:object
-		properties: {
-			label: {type:"string"}
-			summary: {type:"string"}
-			data: {
-				type:object
-				properties: {
-					searchText: {type:"string"}
-					content: {type:"string"}
-				}
-			}
-		}    
-	}
 
 	tagPaths: ["data.tags"]
 

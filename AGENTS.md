@@ -24,6 +24,8 @@ A form field like `options:{provider:"atlas-post.deleteAfter"}` is split on the 
 
 hjson is deliberately lenient, so a typo in a key name is not a parse error; the field simply arrives under the wrong name and whatever read it gets a zero value. A stray quote such as `{Label":"Light Green", Value:"#aad816"}` parses cleanly into a key literally named `Label"`, leaving that entry with no `Label` at all and a blank row in the rendered list — the sibling Qwertylicious package carries exactly that bug today. Nothing warns you. After editing a `template.hjson`, confirm the change actually took effect in the rendered page rather than trusting that it parsed.
 
+A key given twice is the same kind of silence: hjson keeps the last one. `atlas-search` carried two top-level `schema:` blocks until 2026-11-06, and only the second was live; the first declared `icon` as a plain string, which would have replaced Emissary's token-format `icon` had it ever applied, so the merge kept the live block's shape. Emissary's `TestFormPosts` golden for atlas is what showed the difference.
+
 ## The server caches template folders — restart before concluding an edit did nothing
 
 Emissary loads Git and filesystem template packages into memory at startup. An edit to a `template.hjson` or an `.html` view will not appear until the server reloads that package, so a change that seems to have no effect is usually a stale copy rather than a broken template.
@@ -57,3 +59,12 @@ There is no hidden date filter anywhere — `Common.Search()` builds criteria fr
 ## `atlas-outbox` lists `base-outbox` for the Profile settings tabs
 
 Emissary's settings page loads its Profile tabs from the user's outbox, through `base-outbox`. `atlas-outbox` also gets it through `user-outbox`, and lists it directly so a reader sees it. Never ship that line to a server whose Emissary predates `base-outbox`, because an unknown `extends` halts first boot.
+
+## The theme's startup tasks depend on Emissary's own actions
+
+[theme.hjson](atlas-theme/theme.hjson) lists `startupTasks`, the rows of the first-run checklist at `/startup`. Each row is checked off in one of two ways, and neither is checked when this package loads:
+
+- **Its `value` is recorded by a `startup-save-task` step** in some action, usually one of Emissary's admin templates. A value that no step records leaves a row that can never be checked.
+- **Its `value` is a connection provider ID**, such as `GEOCODE-TILES`, and the row is checked while that connection is active. Link such a row to `/admin/connections/edit?providerId=...`.
+
+`startupDefaultPages` names the start pages that "Add Default Content" sets after it creates `startupStreams`. Each must be a path on the website, and the anonymous one must be a page that `startupStreams` creates. Emissary's `tests/startup_test.go` checks all of this for every sibling package, so run `go test ./tests` in Emissary after editing these lists.
