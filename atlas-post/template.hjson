@@ -110,7 +110,7 @@
 				{do:"upload-attachments", category:"image", fieldname:"iconUrl", download-path:"iconUrl", rules:{types:["webp"]}}
 				{do:"process-content", format:"MARKDOWN"}
 				{do:"set-circle-sharing", role:"viewer", method:"post"}
-				{do:"save-and-publish", outbox:"true"}
+				{do:"save-and-publish"}
 				{do:"search-index"}
 				{do:"schedule-delete", hours:"{{.Data `deleteAfter`}}"}
 				{do:"forward-to", url:"/{{.StreamID}}"}
@@ -208,7 +208,7 @@
 				{do:"upload-attachments", category:"image", fieldname:"iconUrl", download-path:"iconUrl", rules:{types:["webp"]}}
 				{do:"process-content", format:"MARKDOWN"}
 				{do:"set-circle-sharing", role:"viewer", method:"post"}
-				{do:"save-and-publish", outbox:"true"}
+				{do:"save-and-publish"}
 				{do:"search-index"}
 				{do:"schedule-delete", hours:"{{.Data `deleteAfter`}}"}
 				{do:"forward-to", url:"/{{.StreamID}}"}
@@ -218,7 +218,7 @@
 		delete: {
 			roles: ["author"]
 			steps: [
-				{do:"unpublish", state:"default", outbox:"true"}
+				{do:"unpublish", state:"default"}
 				{do:"delete", title:"Delete this Post?"}
 				{do:"forward-to", url:"{{.AttributedTo.ProfileURL}}"}
 			]
