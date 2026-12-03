@@ -1,42 +1,66 @@
+<!-- view-replies-list: one page of this post's Replies collection, oldest first, then the next page or the live listener -->
+{{- $builder := . -}}
 {{- $pageMax := 6 -}}
-{{- $after := first (.QueryParam "after") "0" -}}
-{{- $replies := .RepliesAfter $after $pageMax -}}
+{{- $pageAfter := first (.QueryParam "after") "0" -}}
+{{- $after := $pageAfter -}}
+{{- $reveal := eq (.QueryParam "reveal") "true" -}}
+{{- $replies := .ReplyLinksAfter $pageAfter $pageMax -}}
 {{- $loadSSE := true -}}
 
-{{- if $replies.NotEmpty -}}
+<div class="replies-page">
 
-	{{- range $index, $reply := $replies -}}
-		{{- $object := $reply.Object -}}
-		{{- $url := $object.GetString "url" -}}
-		{{- $attributedTo := $object.GetMap "attributedTo" -}}
-		{{- $profileURL := $attributedTo.GetString "url" -}}
-		{{- $name := $attributedTo.GetString "name" -}}
-		{{- $icon := $attributedTo.GetMap "icon" -}}
-		{{- $iconURL := $icon.GetString "href" -}}
-		{{- $publishedDate := $object.GetTime "published" -}}
-		{{- $after = string $publishedDate.Unix -}}
+	{{- range $replies -}}
+		{{- $after = print .CreateDate -}}
+		{{- $reply := $builder.ActivityStream .URI -}}
 
-		<div class="bubble flex-row">
-			<div>
-				<img src="{{$iconURL}}" class="width-32 circle margin-top-xs">
+		{{- if and $reply.Metadata.IsRuleHidden (not $reveal) -}}
+
+			<!-- A reply the viewer's rules hide; selecting it draws this page again with ?reveal=true -->
+			<div class="bubble" role="button"
+				hx-get="/{{$builder.StreamID}}/view-replies-list?after={{$pageAfter}}&reveal=true"
+				hx-target="closest .replies-page"
+				hx-swap="outerHTML"
+				hx-push-url="false">
+				{{- template "hidden-placeholder" $reply -}}
 			</div>
-			<div class="flex-grow">
-				<div class="bold">
-					<a href="{{$profileURL}}">{{$name}}</a>
-					<span class="text-gray">{{$publishedDate | tinyDate}}</span>
+
+		{{- else -}}
+
+			<!-- RULE: Load the author through .ActivityStream, never AttributedTo.Load, whose error would abort the list -->
+			{{- $actor := $reply.AttributedTo -}}
+			{{- if ne "" $actor.ID -}}
+				{{- $actor = $builder.ActivityStream $actor.ID -}}
+			{{- end -}}
+
+			<div class="bubble flex-row">
+				<div>
+					{{- if $actor.Icon.IsNil -}}
+						<div class="width-32 circle margin-top-xs"></div>
+					{{- else -}}
+						<img src="{{$actor.Icon.Href}}" class="width-32 circle margin-top-xs" alt="Profile for {{$actor.Name}}">
+					{{- end -}}
 				</div>
-				<div>{{$object.GetString "name"}}</div>
-				<div>{{$object.GetString "content" | htmlMinimal}}</div>
+				<div class="flex-grow">
+					<div class="bold">
+						<a href="{{$actor.URLOrID}}">{{$actor.Name}}</a>
+						<span class="text-gray">{{$reply.Published | tinyDate}}</span>
+					</div>
+					{{- if ne "" $reply.Name -}}
+						<div>{{$reply.Name}}</div>
+					{{- end -}}
+					<div>{{$reply.Content | htmlMinimal}}</div>
+				</div>
+				<div>
+					<a href="{{$reply.URLOrID}}" target="_blank" class="button text-sm">{{icon "globe"}}</a>
+				</div>
 			</div>
-			<div>
-				<a href="{{$url}}" target="_blank" class="button text-sm">{{icon "globe"}}</a>
-			</div>
-		</div>
+
+		{{- end -}}
 	{{- end -}}
 
-	{{- if $replies.IsLength $pageMax -}}
+	{{- if eq (len $replies) $pageMax -}}
 		{{- $loadSSE = false -}}
-		<div 
+		<div
 			hx-get="/{{.StreamID}}/view-replies-list?after={{$after}}"
 			hx-target="this"
 			hx-trigger="revealed"
@@ -45,23 +69,23 @@
 		</div>
 	{{- end -}}
 
-{{- end -}}		
+	{{- if $loadSSE -}}
+		<div
+			id="new-replies"
+			hx-ext="sse"
+			sse-connect="/{{.StreamID}}/sse/new-replies">
 
-{{- if $loadSSE -}}
-	<div
-		id="new-replies"
-		hx-ext="sse" 
-		sse-connect="/{{.StreamID}}/sse/new-replies">
+			<div hx-get="/{{.StreamID}}/view-replies-list?after={{$after}}"
+				hx-trigger="sse:{{.StreamID}}"
+				hx-target="#new-replies"
+				hx-swap="outerHTML scroll:window:bottom"
+				hx-push-url="false">
 
-		<div hx-get="/{{.StreamID}}/view-replies-list?after={{$after}}"
-			hx-trigger="sse:{{.StreamID}}"
-			hx-target="#new-replies" 
-			hx-swap="outerHTML scroll:window:bottom" 
-			hx-push-url="false">
-
-			{{- if eq "0" $after -}}
-				<div>There are no replies to this Placemark</div>
-			{{- end -}}
+				{{- if eq "0" $after -}}
+					<div>There are no replies to this Placemark</div>
+				{{- end -}}
+			</div>
 		</div>
-	</div>
-{{- end -}}
+	{{- end -}}
+
+</div>
