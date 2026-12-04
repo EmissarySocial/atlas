@@ -3,7 +3,7 @@
 	category: Special
 	templateRole: user-outbox
 	model: Outbox
-	label: Atlas Outbox
+	label: Atlas
 	description: Create Atlas posts
 	icon: inbox
 	extends: ["user-outbox", "base-outbox"]
