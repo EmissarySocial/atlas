@@ -1,6 +1,6 @@
 # Atlas — Notes for AI Agents
 
-Atlas is an Emissary template package for map-based, location-tagged posting, installed onto a running Emissary server through a Git package adapter rather than compiled or deployed on its own. See [README.md](README.md) for the product description. Every top-level folder is one template whose folder name must equal the `templateId` inside its `template.hjson`, and the `.html` files beside it are the views its actions render: [atlas-outbox](atlas-outbox/) (the profile page), [atlas-post](atlas-post/) (a located post), [atlas-search](atlas-search/) (the map), and [atlas-theme](atlas-theme/).
+Atlas is an Emissary template package for map-based, location-tagged posting, installed onto a running Emissary server through a Git package adapter rather than compiled or deployed on its own. See [README.md](README.md) for the product description. Every top-level folder is one template, and by convention its folder name equals the `templateId` inside its `template.hjson` (the hjson value is the one Emissary uses), and the `.html` files beside it are the views its actions render: [atlas-outbox](atlas-outbox/) (the profile page), [atlas-post](atlas-post/) (a located post), [atlas-search](atlas-search/) (the map), and [atlas-theme](atlas-theme/).
 
 This file lives at the repo root and is the only place to add notes. Do not create files inside a template folder.
 
@@ -59,6 +59,10 @@ There is no hidden date filter anywhere — `Common.Search()` builds criteria fr
 ## `atlas-outbox` lists `base-outbox` for the Profile settings tabs
 
 Emissary's settings page loads its Profile tabs from the user's outbox, through `base-outbox`. `atlas-outbox` also gets it through `user-outbox`, and lists it directly so a reader sees it. Never ship that line to a server whose Emissary predates `base-outbox`, because an unknown `extends` halts first boot.
+
+## A state's `outbox` flag decides what followers are sent
+
+`atlas-post` sets `outbox: true` on its `published` state. A Stream in that state is sent to its author's followers, and Emissary sends the Create, Update, or Delete that each save or delete calls for. No step takes an `outbox` attribute, and no action needs `unpublish` before `delete`; `atlas-post` still runs it there, which is harmless. A state that anyone may view must mean "finished", because no publish date hides a Stream. Emissary's `_embed/templates/AGENTS.md` has the rules, and its `tests/outboxStates_test.go` pins the flagged states.
 
 ## The theme's startup tasks depend on Emissary's own actions
 
