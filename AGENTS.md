@@ -38,6 +38,10 @@ Emissary loads Git and filesystem template packages into memory at startup. An e
 
 In hyperscript 0.9.93 the `is nil` / `is not nil` operators compare against `null` only, so on a fresh element `:foo is not nil` is TRUE and an init guard written that way exits immediately and never runs. Use `exists` / `does not exist` for presence checks, or the `no` operator, which covers null, undefined, and empty together.
 
+## Hyperscript source holds only local values
+
+The browser decodes HTML escaping before hyperscript parses a `script` attribute or inline block, so a remote or user value written there runs as code whatever its quoting. Pass it in a `data-` attribute read with `my @data-…`, and navigate with `set window.location to my @data-href`, never `go to url`, whose naked URL ends at the first space. The full rule is in Emissary's `_embed/templates/AGENTS.md`.
+
 ## `hx-swap="none"` is inherited and silently discards descendants' responses
 
 htmx inherits `hx-swap` down the DOM, so putting `hx-swap="none"` on a container poisons every `hx-boost` or `hx-get` inside it: the request fires, the server answers 200, and htmx throws the response away with no console or server error. When a boosted link "does nothing," check its ancestor chain for an inherited `hx-swap="none"` before suspecting JavaScript. `hx-disinherit="hx-swap hx-push-url"` on the container fixes it while leaving the container's own swap behavior intact.

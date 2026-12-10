@@ -9,7 +9,7 @@
 		{{- $document := $outboxBuilder.ActivityStream $stream.URL -}}
 		<hr>
 		<div class="hover-trigger flex-row">
-			<div script="on click go to url '/{{$stream.ID}}'" role="link" class="flex-grow-1 flex-row h-entry margin-bottom turboclick">
+			<div data-href="/{{$stream.ID}}" script="on click set window.location to my @data-href" role="link" class="flex-grow-1 flex-row h-entry margin-bottom turboclick">
 				<div class="flex-shrink-0" style="width:80px;">
 					<img src="{{$stream.AttributedTo.IconURL}}" class="circle width-64" loading="lazy">
 				</div>
