@@ -100,7 +100,6 @@
 								{type:"datetime", path:"startDate", options:{default:"now"}}
 								{type:"upload", path:"iconUrl", options:{accept:"image/*"}}
 								{type:"select", path:"data.deleteAfter", options:{provider:"atlas-post.deleteAfter"}}
-								{type:"hidden", path:"circles", options:{value:"000000000000000000000000"}}
 								// {type:"select", path:"", options:{provider:"circles"}}
 							]
 						}
@@ -199,7 +198,6 @@
 								{type:"datetime", path:"startDate", options:{default:"now"}}
 								{type:"upload", path:"iconUrl", label:"Attach a Photo", options:{accept:"image/*", delete:"/{{.ID}}/delete-attachment"}}
 								{type:"select", path:"data.deleteAfter", options:{provider:"atlas-post.deleteAfter"}}
-								{type:"hidden", path:"circles", options:{value:"000000000000000000000000"}}
 							]
 						}
 					}
