@@ -76,3 +76,9 @@ Emissary's settings page loads its Profile tabs from the user's outbox, through 
 - **Its `value` is a connection provider ID**, such as `GEOCODE-TILES`, and the row is checked while that connection is active. Link such a row to `/admin/connections/edit?providerId=...`.
 
 `startupDefaultPages` names the start pages that "Add Default Content" sets after it creates `startupStreams`. Each must be a path on the website, and the anonymous one must be a page that `startupStreams` creates. Emissary's `tests/startup_test.go` checks all of this for every sibling package, so run `go test ./tests` in Emissary after editing these lists.
+
+## On a phone, the profile is `mobile-header` above the posts
+
+Below 640px, [atlas-outbox](atlas-outbox/) hides its desktop profile with `mobile-hide`: the centered avatar, name, status, and Follow or "Add a Placemark" on `outbox.html`, and the sidebar and tabs on `replied.html` and `liked.html`. [mobile-header.html](atlas-outbox/mobile-header.html), marked `mobile-show`, takes their place, with the avatar, name, handle, a Follow button for visitors, and the profile links. Choose by width with these classes, never `.IsMobile`; Emissary's `_embed/templates/AGENTS.md` gives the reason.
+
+The header carries no microformat classes (`p-name`, `u-photo`, `u-url`). The hidden desktop markup stays in the page and already carries them, and a second copy would give the h-card two names.
