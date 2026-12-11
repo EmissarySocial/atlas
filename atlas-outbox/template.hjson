@@ -7,6 +7,7 @@
 	description: Create Atlas posts
 	icon: inbox
 	extends: ["user-outbox", "base-outbox"]
+	tagUrl: "/home?q="
 	schema: {
 		title: Atlax Profile
 		type: object
