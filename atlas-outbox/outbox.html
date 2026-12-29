@@ -59,7 +59,7 @@
 		{{- else -}}
 			<div class="align-center">
 				{{- if .IsAuthenticated -}}
-					{{- $following := .AmFollowing .Permalink -}}
+					{{- $following := .FollowingByURL .Permalink -}}
 					{{- if $following.IsNew -}}
 						<button hx-get="/@me/settings/following-edit?url={{.Permalink}}" class="primary">{{icon "fediverse"}} Follow {{.DisplayName}}</button>
 					{{- else -}}
