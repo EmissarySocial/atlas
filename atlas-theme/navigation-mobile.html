@@ -17,42 +17,47 @@
 		<br>
 
 		{{- if .IsAuthenticated -}}
-			<a hx-get="/@me/outbox-add" id="nav-outbox-add" class="nav-item turboclick link" aria-label="Profile">
+			<a hx-get="/@me/outbox-add" id="nav-outbox-add" class="nav-item turboclick link" aria-label="Add a Placemark">
 				<span class="icon">{{icon "plus"}}</span>
 				<span class="label">Add a Placemark</span>
 			</a>
 			<br>
-			<a href="/@me/newsfeed/mobile" id="nav-inbox" class="nav-item turboclick" aria-label="Inbox">
+			<a href="/@me" id="nav-outbox" class="nav-item turboclick" aria-label="Profile">
+				<span class="icon">{{icon "user"}}</span>
+				<span class="label">Profile</span>
+			</a>
+
+			<a href="/@me/newsfeed/mobile" id="nav-inbox" class="nav-item turboclick" aria-label="Newsfeed">
 				<span class="icon">{{icon "inbox"}}</span>
-				<span class="label">My Inbox</span>
+				<span class="label">Newsfeed</span>
 			</a>
 
 			<a href="/@me/conversations" id="nav-conversations" class="nav-item turboclick" aria-label="Conversations">
 				<span class="icon">{{- icon "chat" }}</span>
-				<span class="mobile-show label">Conversations</span>
+				<span class="label">Conversations</span>
 			</a>
 
-			<a href="/@me" id="nav-outbox" class="nav-item turboclick" aria-label="Profile">
-				<span class="icon">{{icon "user"}}</span>
-				<span class="label">My Profile</span>
+			<a href="/@me/notifications/mobile" id="nav-notifications" class="nav-item turboclick" aria-label="Notifications">
+				<span class="icon">{{icon "bell"}}</span>
+				<span class="label">Notifications</span>
 			</a>
 
 			<a href="/@me/settings/mobile" id="nav-settings" class="nav-item turboclick" aria-label="Settings">
 				<span class="icon">{{icon "settings"}}</span>
-				<span class="label">My Settings</span>
+				<span class="label">Settings</span>
 			</a>
 
 			{{- if .IsOwner -}}
-				<a href="/admin/domain" id="nav-admin" class="nav-item turboclick" aria-label="Server Admin">
+				<a href="/admin/domain/mobile" id="nav-admin" class="nav-item turboclick" aria-label="Server">
 					<span class="icon">{{icon "server"}}</span>
-					<span class="label">Server Settings</span>
+					<span class="label">Server</span>
 				</a>
 			{{- end -}}
 			
 		{{- else if .IsIdentity -}}
 			<a href="/@guest" id="nav-settings" class="nav-item turboclick" aria-label="Profile">
 				<span class="icon">{{icon "user"}}</span>
-				<span class="label">My Profile</span>
+				<span class="label">Profile</span>
 			</a>
 		{{- else -}}
 			<a href="/signin" id="nav-signin" class="nav-item turboclick" aria-label="Sign In">

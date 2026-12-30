@@ -23,17 +23,23 @@ style="width:240px; padding:var(--rhythm);">
 	<br>
 
 	{{- if .IsAuthenticated -}}
-		<a hx-get="/@me/outbox-add" id="nav-outbox-add" class="nav-item turboclick link" aria-label="Profile">
+		<a hx-get="/@me/outbox-add" id="nav-outbox-add" class="nav-item turboclick link" aria-label="Add a Placemark">
 			<span class="icon">{{icon "plus"}}</span>
 			<span class="label">Add a Placemark</span>
 		</a>
 
 		<br>
 
-		<a href="/@me/newsfeed" id="nav-inbox" class="nav-item turboclick" aria-label="Inbox">
+		<a href="/@me" id="nav-outbox" class="nav-item turboclick" aria-label="Profile">
+			<span class="icon selected-hide">{{icon "user"}}</span>
+			<span class="icon selected-show">{{icon "user-fill"}}</span>
+			<span class="label">Profile</span>
+		</a>
+
+		<a href="/@me/newsfeed" id="nav-inbox" class="nav-item turboclick" aria-label="Newsfeed">
 			<span class="icon selected-hide">{{icon "inbox"}}</span>
 			<span class="icon selected-show">{{icon "inbox-fill"}}</span>
-			<span class="label">My Inbox</span>
+			<span class="label">Newsfeed</span>
 		</a>
 
 		<a href="/@me/conversations" id="nav-conversations" class="nav-item turboclick" aria-label="Conversations">
@@ -42,23 +48,23 @@ style="width:240px; padding:var(--rhythm);">
 			<span class="label">Conversations</span>
 		</a>
 
-		<a href="/@me" id="nav-outbox" class="nav-item turboclick" aria-label="Profile">
-			<span class="icon selected-hide">{{icon "user"}}</span>
-			<span class="icon selected-show">{{icon "user-fill"}}</span>
-			<span class="label">My Profile</span>
+		<a href="/@me/notifications/replies" id="nav-notifications" class="nav-item turboclick" aria-label="Notifications">
+			<span class="icon selected-hide">{{icon "bell"}}</span>
+			<span class="icon selected-show">{{icon "bell-fill"}}</span>
+			<span class="label">Notifications</span>
 		</a>
 
 		<a href="/@me/settings" id="nav-settings" class="nav-item turboclick" aria-label="Settings">
 			<span class="icon selected-hide">{{icon "settings"}}</span>
 			<span class="icon selected-show">{{icon "settings-fill"}}</span>
-			<span class="label">My Settings</span>
+			<span class="label">Settings</span>
 		</a>
 
 		{{- if .IsOwner -}}
-			<a href="/admin/domain" id="nav-admin" class="nav-item turboclick" aria-label="Server Admin">
-			<span class="icon selected-hide">{{icon "server"}}</span>
-			<span class="icon selected-show">{{icon "server-fill"}}</span>
-				<span class="label">Server Settings</span>
+			<a href="/admin/domain" id="nav-admin" class="nav-item turboclick" aria-label="Server">
+				<span class="icon selected-hide">{{icon "server"}}</span>
+				<span class="icon selected-show">{{icon "server-fill"}}</span>
+				<span class="label">Server</span>
 			</a>
 		{{- end -}}
 		
@@ -66,7 +72,7 @@ style="width:240px; padding:var(--rhythm);">
 		<a href="/@guest" id="nav-settings" class="nav-item turboclick" aria-label="Profile">
 			<span class="icon selected-hide">{{icon "user"}}</span>
 			<span class="icon selected-show">{{icon "user-fill"}}</span>
-			<span class="label">My Profile</span>
+			<span class="label">Profile</span>
 		</a>
 	{{- else -}}
 		<a href="/signin" id="nav-signin" class="nav-item turboclick" aria-label="Sign In">
