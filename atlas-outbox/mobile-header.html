@@ -16,7 +16,7 @@
 			</div>
 			{{- if not .IsMyself -}}
 				{{- if .IsAuthenticated -}}
-					{{- $following := .AmFollowing .Permalink -}}
+					{{- $following := .FollowingByURL .Permalink -}}
 					{{- if $following.IsNew -}}
 						<button hx-get="/@me/settings/following-edit?url={{.Permalink}}" class="primary text-sm nowrap">{{icon "fediverse"}} Follow</button>
 					{{- else -}}
